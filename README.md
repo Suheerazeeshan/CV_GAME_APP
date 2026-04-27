@@ -1,6 +1,32 @@
 # CV Game App — Gesture Ping-Pong
 
-A real-time **hand-controlled Ping-Pong** game for a computer-vision case study: your **webcam** tracks your hand, and the **bottom paddle** follows your hand horizontally. The top paddle is a simple **AI** opponent. The project also includes a **web portal** (Flask + React) and deploy configs for hosting that portal online (the full Pygame + camera game still runs on your own PC).
+**Real-time computer-vision game with natural hand input — no keyboard for the paddle.**
+
+---
+
+## Description
+
+This project demonstrates **gesture-driven gaming**: instead of a keyboard or mouse, you control a **Ping-Pong paddle** by moving your **hand in front of a webcam**. A full **image-processing pipeline** (resize, denoising, contrast enhancement, skin-region segmentation) feeds a **MediaPipe** hand tracker. The horizontal position of your hand maps to the **player paddle** at the bottom of the screen; an **AI** controls the top paddle. The game is built with **Pygame** for smooth 2D graphics, scoring, and ball physics.
+
+A small **Flask** backend and **React** front end (single-page portal) document the stack, expose **JSON APIs** (`/api/health`, `/api/techniques`) for demos and reports, and can be **deployed to the cloud** so others can open a public URL for the portal. The **live camera + Pygame experience** is meant to run **locally** for low latency and reliable access to the webcam; that’s a common split in CV coursework (desktop inference + optional web presentation layer).
+
+**Typical use:** academic case studies, portfolios, or teaching **OpenCV**, **MediaPipe**, and **HCI** with a concrete, playable demo.
+
+### What you get
+
+| Layer | What it does |
+|--------|----------------|
+| **Perception** | Each frame: capture → preprocess → optional skin mask visualization → hand landmarks. |
+| **Control** | Map hand **x** to paddle position with smoothing so play feels stable. |
+| **Play** | Ball velocity, wall and paddle collisions, optional speed keys, first to 5 points. |
+| **Web** | Same project can show a short “techniques” write-up in the browser and host it on Render/Netlify/etc. |
+
+### Limitations (honest scope)
+
+- The **game window** is not embedded in the browser in this repo; remote users see the **portal**, not your camera stream, unless you add streaming or rebuild the loop in JavaScript.
+- **Lighting and background** affect hand detection; play in a reasonably lit room and keep your hand in frame.
+
+---
 
 ## Features
 

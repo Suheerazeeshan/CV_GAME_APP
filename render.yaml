@@ -1,3 +1,8 @@
+# CV Game App — Gesture Ping-Pong (web portal only on Render)
+# Serves Flask + static React UI and JSON APIs. The Pygame + webcam game runs locally
+# (gesture_pong.py). Build: pip install; start: gunicorn on $PORT.
+# See README.md and DEPLOY.md.
+#
 # https://render.com — New Web Service → connect repo, or use Blueprint sync.
 services:
   - type: web
