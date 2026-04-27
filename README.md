@@ -86,7 +86,18 @@ gunicorn --bind 127.0.0.1:5050 --workers 2 app:app
 
 ## Pushing to GitHub
 
+Use the repository name **`CV_GAME_APP`** on GitHub (or your chosen name; match it in the URL below).
+
 `hand_landmarker.task` is **gitignored** (large binary). After clone, the game downloads it automatically the first time you run `gesture_pong.py` (network required once).
+
+```bash
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/CV_GAME_APP.git
+git push -u origin main
+```
+
+If you already created the remote with another URL, run `git remote set-url origin https://github.com/YOUR_GITHUB_USERNAME/CV_GAME_APP.git` and push again.
+
+If the GitHub repo was created **with** a default README, use `git pull origin main --allow-unrelated-histories` once, resolve if needed, then `git push`. Simplest: create the repo **empty** (no README) and push.
 
 ## Notes
 
