@@ -1,0 +1,3 @@
+# https://railway.app — New Project → Deploy from repo. Nixpacks uses Procfile for the web process.
+[build]
+builder = "NIXPACKS"

@@ -1,0 +1,22 @@
+# https://netlify.com — Sites → Add site → Import from Git (this repo).
+# Static React portal from /static; /api/* served by serverless functions (same JSON as Flask).
+
+[build]
+  command = "cp techniques.json netlify/functions/techniques.json"
+  publish = "static"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/techniques"
+  to = "/.netlify/functions/techniques"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"

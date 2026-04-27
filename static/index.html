@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gesture Ping-Pong — Portal</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f1420; color: #e8ecf4; margin: 0; padding: 24px; line-height: 1.5; max-width: 640px; }
+    a { color: #7ec8ff; }
+    code { background: #1a2233; padding: 2px 8px; border-radius: 4px; font-size: 0.95em; }
+    h1 { margin-top: 0; }
+    .card { background: #1a2233; border-radius: 10px; padding: 16px 18px; margin: 16px 0; border: 1px solid #2a3548; }
+    .card dt { color: #8b98ad; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 10px; }
+    .card dt:first-child { margin-top: 0; }
+    .card dd { margin: 4px 0 0 0; }
+    .ok { color: #7dffb3; }
+    .muted { color: #9aa3b2; font-size: 0.92rem; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    function App() {
+      const [api, setApi] = useState(null);
+      const [tech, setTech] = useState(null);
+      useEffect(() => {
+        fetch("/api/health")
+          .then((r) => r.json())
+          .then(setApi)
+          .catch(() => setApi({ status: "error", message: "Could not reach /api/health" }));
+        fetch("/api/techniques")
+          .then((r) => r.json())
+          .then(setTech)
+          .catch(() => setTech(null));
+      }, []);
+      return (
+        <main>
+          <h1>Gesture Ping-Pong</h1>
+          <p>This page is the <strong>Flask + React</strong> portal. The playable game runs on your PC with <strong>OpenCV</strong> (capture + preprocessing + segmentation), <strong>MediaPipe</strong> (hand landmarks), <strong>NumPy</strong> (smoothing), and <strong>Pygame</strong> (paddle, ball, collisions).</p>
+          <p><strong>Run the game:</strong> <code>python gesture_pong.py</code></p>
+          <p><strong>Backend check</strong> <code>GET /api/health</code></p>
+          {!api ? (
+            <p>Loading…</p>
+          ) : api.status === "error" ? (
+            <p className="muted">Could not reach the API. Is <code>python app.py</code> running?</p>
+          ) : (
+            <dl className="card">
+              <dt>Status</dt>
+              <dd className={api.status === "ok" ? "ok" : ""}>{api.status}</dd>
+              <dt>Game</dt>
+              <dd>{api.game}</dd>
+              <dt>Hint</dt>
+              <dd>{api.hint}</dd>
+            </dl>
+          )}
+          <h2 style={{ fontSize: "1.1rem", marginTop: "28px" }}>Techniques (case-study steps)</h2>
+          <p className="muted" style={{ marginTop: 0 }}>From <code>GET /api/techniques</code></p>
+          {!tech || !tech.techniques ? (
+            <p className="muted">Could not load techniques list.</p>
+          ) : (
+            <ol style={{ paddingLeft: "1.25rem", margin: "12px 0" }}>
+              {tech.techniques.map((t) => (
+                <li key={t.step} style={{ marginBottom: "10px" }}>
+                  <strong>Step {t.step}: {t.name}</strong> — {t.detail}
+                </li>
+              ))}
+            </ol>
+          )}
+          <p className="muted">
+            Real-time CV runs in <code>gesture_pong.py</code> for low latency; this portal documents the stack and exposes JSON for your report.
+            {" "}
+            {typeof window !== "undefined" && window.location.hostname.includes("netlify") ? (
+              <span><strong>Netlify:</strong> APIs are serverless functions (same paths as Flask).</span>
+            ) : null}
+          </p>
+        </main>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+[
+  {"step": 1, "name": "Environment", "detail": "Python, OpenCV, MediaPipe, Pygame, NumPy, Flask + React portal"},
+  {"step": 2, "name": "Video capture", "detail": "cv2.VideoCapture, mirrored frames, configurable resolution"},
+  {"step": 3, "name": "Hand detection & tracking", "detail": "MediaPipe Hand Landmarker (landmarks → palm X for paddle)"},
+  {"step": 4, "name": "Game environment", "detail": "Pygame window, paddles, ball, score, AI opponent"},
+  {"step": 5, "name": "Gesture → paddle", "detail": "Hand X mapped to bottom paddle; exponential smoothing (NumPy)"},
+  {"step": 6, "name": "Ball & collisions", "detail": "Velocity, wall bounce, paddle bounce with spin offset, scoring"},
+  {"step": 7, "name": "Web stack", "detail": "Flask serves REST + React UI; desktop game for real-time CV"},
+  {"step": 8, "name": "Preprocessing & segmentation", "detail": "Resize, bilateral denoise, LAB+CLAHE, HSV skin mask, morphology"}
+]

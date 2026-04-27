@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.local
+
+# MediaPipe model (downloaded on first run; ~10 MB)
+hand_landmarker.task
+
+# OS / IDE
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Build / local
+dist/
+build/
+*.egg-info/
